@@ -9,5 +9,12 @@
     "verification": "",
     "percentToQualify": "50",
     "password": "",
-    "records": []
+    "records": [
+        {
+            "user": "Rafael",
+            "link": "",
+            "percent": 100,
+            "hz": -1
+        }
+    ]
 }
