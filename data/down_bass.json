@@ -9,5 +9,7 @@
     "verification": "https://www.youtube.com/watch?v=RuTo3pD8tZs",
     "percentToQualify": "50",
     "password": "idk",
+    "attempts": "~8000",
+    "placement": "3",
     "records": []
 }
