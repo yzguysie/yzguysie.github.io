@@ -50,16 +50,16 @@ export default {
                     ></iframe>
                     <ul class="stats">
                         <li>
+                            <div class="type-title-sm">Date Completed</div>
+                            <p>{{ level.date }}</p>
+                        </li>
+                        <li>
                             <div class="type-title-sm">Placement Upon Completion</div>
                             <p>{{ level.placement || 'Unknown' }}</p>
                         </li>
                         <li>
                             <div class="type-title-sm">Attempts</div>
                             <p>{{ level.attempts || 'Unknown' }}</p>
-                        </li>
-                        <li>
-                            <div class="type-title-sm">ID</div>
-                            <p>{{ level.id }}</p>
                         </li>
                     </ul>
                     <h2>Records</h2>
