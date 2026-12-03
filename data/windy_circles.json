@@ -6,7 +6,8 @@
         "KeiAs"
     ],
     "verifier": "Wysie",
-    "verification": "",
+    "verification": "https://www.youtube.com/watch?v=HaJEzEOzUD8&start=19",
+    "verificationoffset": 1221,
     "percentToQualify": "50",
     "password": "idk",
     "records": [

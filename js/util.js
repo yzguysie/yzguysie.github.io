@@ -6,7 +6,7 @@ export function getYoutubeIdFromUrl(url) {
 }
 
 export function embed(video) {
-    return `https://www.youtube.com/embed/${getYoutubeIdFromUrl(video)}`;
+    return `https://www.youtube.com/embed/${extractYouTubeIdAndParams(video)}`;
 }
 
 export function localize(num) {
@@ -35,4 +35,34 @@ export function shuffle(array) {
     }
 
     return array;
+}
+
+function extractYouTubeIdAndParams(urlString) {
+  const url = new URL(urlString);
+  const params = new URLSearchParams(url.search);
+  let videoId = '';
+
+  // 1. Extract the 11-character ID based on URL structure
+  if (url.hostname.includes('youtu.be')) {
+    videoId = url.pathname.slice(1);
+  } else if (url.pathname.startsWith('/watch')) {
+    videoId = params.get('v');
+    params.delete('v'); // Remove 'v' so only extra parameters remain
+  } else if (
+    url.pathname.startsWith('/embed/') ||
+    url.pathname.startsWith('/shorts/') ||
+    url.pathname.startsWith('/live/')
+  ) {
+    videoId = url.pathname.split('/')[2];
+  }
+
+  // Optional: Convert standard watch timestamp 't' to embed 'start' parameter
+  if (params.has('t')) {
+    const startTime = params.get('t').replace('s', '');
+    params.set('start', startTime);
+    params.delete('t');
+  }
+
+  const remainingParams = params.toString();
+  return remainingParams ? `${videoId}?${remainingParams}` : videoId;
 }
